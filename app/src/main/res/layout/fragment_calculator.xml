@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".CalculatorFragment">
+
+    <TextView
+        android:id="@+id/loginTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="36sp"
+        android:textAlignment="center"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="65dp"
+        android:text="Расчет площади"
+        android:textColor="@color/pink"
+        android:textStyle="bold"/>
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:layout_width="55dp"
+        android:layout_height="45dp"
+        android:id="@+id/backButton"
+        android:layout_marginStart="15dp"
+
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginBottom="15dp"
+        android:background="@drawable/arrow" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="411dp"
+        android:layout_height="519dp"
+        android:layout_marginTop="41dp"
+        android:layout_below="@id/loginTitle"
+        android:background="@color/cyan"
+        >
+        <RelativeLayout
+            android:orientation="vertical"
+            android:layout_width="282dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            android:layout_marginTop="49dp">
+
+            <androidx.appcompat.widget.AppCompatSpinner
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+
+                android:id="@+id/spinnerCalc"/>
+
+            <EditText
+                android:layout_marginTop="34dp"
+
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:textAlignment="center"
+                android:hint="Введите кол-во метров"
+                android:background="@drawable/entry_field"
+                android:id="@+id/enterMetres"
+                android:layout_below="@id/spinnerCalc"
+                android:inputType="numberDecimal"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:background="@drawable/button"
+                android:text="Рассчитать"
+                android:textColor="@color/white"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:id="@+id/calcButton"
+                android:layout_below="@id/enterMetres"
+                android:layout_marginTop="33dp" />
+
+            <TextView
+                android:layout_width="160dp"
+                android:layout_height="55dp"
+                android:background="@drawable/entry_field"
+                android:layout_below="@id/calcButton"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="30dp"
+                android:text="Результат"
+                android:textStyle="bold"
+                android:textAlignment="center"
+                android:paddingTop="15dp"
+                />
+
+
+
+        </RelativeLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</RelativeLayout>
