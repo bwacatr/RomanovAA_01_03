@@ -5,7 +5,10 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentTransaction
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -25,6 +28,9 @@ class ResultFragment : Fragment() {
     lateinit var resultText : TextView
     lateinit var metersText : TextView
 
+    lateinit var  backRegisterButton : Button
+    lateinit var backButton: Button
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
@@ -43,6 +49,31 @@ class ResultFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        backRegisterButton = view.findViewById(R.id.backRegisterButton)
+
+        backRegisterButton.setOnClickListener{
+            val fragmentManager: FragmentManager = parentFragmentManager
+            val fragmentTransaction: FragmentTransaction = fragmentManager.beginTransaction()
+
+
+            fragmentTransaction.replace(R.id.fragmentContainer, LoginFragment())
+
+            fragmentTransaction.commit()
+        }
+
+        backButton = view.findViewById(R.id.backButton1)
+
+        backRegisterButton.setOnClickListener{
+            val fragmentManager: FragmentManager = parentFragmentManager
+            val fragmentTransaction: FragmentTransaction = fragmentManager.beginTransaction()
+
+
+            fragmentTransaction.replace(R.id.fragmentContainer, CalculatorFragment())
+
+            fragmentTransaction.commit()
+        }
+
 
         resultText = view.findViewById(R.id.resultText)
         metersText = view.findViewById(R.id.metresResult)
