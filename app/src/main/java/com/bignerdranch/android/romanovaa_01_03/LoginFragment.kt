@@ -48,7 +48,7 @@ class LoginFragment : Fragment() {
         }
     }
 
-    fun handler(view: View)
+    fun handler(view: View) // запоминает логин и пароль по первому входу и требует, чтобы введенные данные им соответствовали перед переходом на страницу калькулятора
     {
         loginText = view.findViewById(R.id.loginText)
         passwordText = view.findViewById(R.id.passwordText)

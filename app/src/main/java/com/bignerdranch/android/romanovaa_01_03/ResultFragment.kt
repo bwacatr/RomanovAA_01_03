@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
@@ -29,7 +30,7 @@ class ResultFragment : Fragment() {
     lateinit var metersText : TextView
 
     lateinit var  backRegisterButton : Button
-    lateinit var backButton: Button
+    lateinit var backButton: ImageButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,7 +48,7 @@ class ResultFragment : Fragment() {
         return inflater.inflate(R.layout.fragment_result, container, false)
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) { // заполняет поля, переданными на прошлой странице, значениями
         super.onViewCreated(view, savedInstanceState)
 
         backRegisterButton = view.findViewById(R.id.backRegisterButton)
@@ -64,7 +65,7 @@ class ResultFragment : Fragment() {
 
         backButton = view.findViewById(R.id.backButton1)
 
-        backRegisterButton.setOnClickListener{
+        backButton.setOnClickListener{
             val fragmentManager: FragmentManager = parentFragmentManager
             val fragmentTransaction: FragmentTransaction = fragmentManager.beginTransaction()
 

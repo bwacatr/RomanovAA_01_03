@@ -44,7 +44,7 @@ class CalculatorFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        spinner = view.findViewById(R.id.spinnerCalc)
+        spinner = view.findViewById(R.id.spinnerCalc) // заполняет спиннер с помощью массива строк spinnerArray
 
         ArrayAdapter.createFromResource(
             requireContext(),
@@ -63,7 +63,7 @@ class CalculatorFragment : Fragment() {
 
         backButton = view.findViewById(R.id.backButton)
 
-        backButton.setOnClickListener{
+        backButton.setOnClickListener{ //возвращает на страницу регистрации
             val fragmentManager: FragmentManager = parentFragmentManager
             val fragmentTransaction: FragmentTransaction = fragmentManager.beginTransaction()
 
@@ -74,46 +74,43 @@ class CalculatorFragment : Fragment() {
         }
     }
 
-    fun calculate(view: View)
+    fun calculate(view: View) // в зависимости от выбранного типа квартиры использует разные формулы для вычисления цены квартиры, а после переходит на следующую страницу
     {
         val enterMeters :EditText = view.findViewById(R.id.enterMetres)
 
-        var pricePerMeter = 1000
+        var pricePerMeter = 150000
 
         var resultPrice = 0.0
 
-        if (spinner.selectedItem == "1-о комнатная квартира")
-        {
-            resultPrice = pricePerMeter * enterMeters.text.toString().toDouble() * 1.4
+        if  (spinner.selectedItem != null) {
+
+            if (spinner.selectedItem == "1-о комнатная квартира") {
+                resultPrice = pricePerMeter * enterMeters.text.toString().toDouble() * 1.4
+            } else if (spinner.selectedItem == "2-х комнатная квартира") {
+                resultPrice = pricePerMeter * enterMeters.text.toString().toDouble()
+            } else if (spinner.selectedItem == "3-х комнатная квартира") {
+                resultPrice = pricePerMeter * enterMeters.text.toString().toDouble() * 0.8
+            } else if (spinner.selectedItem == "Студия") {
+                resultPrice = pricePerMeter * enterMeters.text.toString().toDouble() * 1.1
+            }
+
+
+            var fragment : ResultFragment = ResultFragment()
+
+            var args : Bundle = Bundle()
+            args.putString("result", resultPrice.toString())
+            args.putString("meters", enterMeters.text.toString())
+
+            fragment.arguments = args
+
+            val fragmentManager: FragmentManager = parentFragmentManager
+            val fragmentTransaction: FragmentTransaction = fragmentManager.beginTransaction()
+
+
+            fragmentTransaction.replace(R.id.fragmentContainer, fragment)
+            fragmentTransaction.addToBackStack(CalculatorFragment.toString())
+            fragmentTransaction.commit()
         }
-        else if (spinner.selectedItem == "2-х комнатная квартира")
-        {
-            resultPrice = pricePerMeter * enterMeters.text.toString().toDouble()
-        }
-        else if (spinner.selectedItem == "3-х комнатная квартира")
-        {
-             resultPrice = pricePerMeter * enterMeters.text.toString().toDouble() * 0.8
-        }
-        else if (spinner.selectedItem != null)
-        {
-            resultPrice = pricePerMeter * enterMeters.text.toString().toDouble() * 1.1
-        }
-
-        var fragment : ResultFragment = ResultFragment()
-
-        var args : Bundle = Bundle()
-        args.putString("result", resultPrice.toString())
-        args.putString("meters", enterMeters.text.toString())
-
-        fragment.arguments = args
-
-        val fragmentManager: FragmentManager = parentFragmentManager
-        val fragmentTransaction: FragmentTransaction = fragmentManager.beginTransaction()
-
-
-        fragmentTransaction.replace(R.id.fragmentContainer, fragment)
-        fragmentTransaction.addToBackStack(CalculatorFragment.toString())
-        fragmentTransaction.commit()
 
 
     }
